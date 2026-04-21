@@ -42,14 +42,14 @@ function SidebarBrand({ collapsed }: { collapsed: boolean }) {
         'items-center rounded-xl border border-sidebar-brand-border/35 bg-sidebar-brand/80',
         collapsed ? 'inline-flex p-2' : 'flex w-full gap-3 px-3 py-2'
       )}
-      title={collapsed ? 'CorpBoard' : undefined}
+      title={collapsed ? 'FITsmp' : undefined}
     >
       <div className="flex h-10 w-10 items-center justify-center rounded-xl bg-primary text-primary-foreground shadow-sm">
         <Building2 className="h-5 w-5" />
       </div>
       {collapsed ? null : (
         <div className="min-w-0 flex-1">
-          <p className="truncate text-base font-extrabold leading-tight text-sidebar-foreground">CorpBoard</p>
+          <p className="truncate text-base font-extrabold leading-tight text-sidebar-foreground">FITsmp</p>
           <p className="truncate text-[11px] text-sidebar-muted-foreground">Internal Bulletin</p>
         </div>
       )}
@@ -144,7 +144,7 @@ function SidebarSection({
             {!collapsed ? (
               <button
                 type="button"
-                className="mb-1 flex w-full items-center justify-between rounded-md px-2 py-1.5 text-left text-[11px] font-semibold uppercase tracking-wider text-sidebar-muted-foreground hover:bg-sidebar-brand/55 hover:text-sidebar-foreground"
+                className="mb-1 flex w-full items-center justify-between rounded-md px-2 py-1.5 text-left text-sm font-semibold text-sidebar-muted-foreground hover:bg-sidebar-brand/55 hover:text-sidebar-foreground"
                 onClick={() => onToggleGroup(groupKey)}
               >
                 <span>{group.category_label}</span>
