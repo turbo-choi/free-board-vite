@@ -22,6 +22,7 @@
   --sidebar-border: 216 26% 27%;
   --sidebar-brand: 219 35% 22%;
   --sidebar-brand-border: 198 78% 50%;
+  --sidebar-category: 45 96% 64%;
   --radius: 0.9rem;
 }
 
@@ -42,4 +43,5 @@
   --sidebar-border: 214 32% 88%;
   --sidebar-brand: 210 45% 96%;
   --sidebar-brand-border: 198 90% 56%;
+  --sidebar-category: 42 92% 38%;
 }

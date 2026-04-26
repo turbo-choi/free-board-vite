@@ -33,6 +33,7 @@ export default {
         'sidebar-border': 'hsl(var(--sidebar-border))',
         'sidebar-brand': 'hsl(var(--sidebar-brand))',
         'sidebar-brand-border': 'hsl(var(--sidebar-brand-border))',
+        'sidebar-category': 'hsl(var(--sidebar-category))',
         destructive: {
           DEFAULT: 'hsl(var(--destructive))',
           foreground: 'hsl(var(--destructive-foreground))',

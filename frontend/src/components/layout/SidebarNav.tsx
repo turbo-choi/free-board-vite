@@ -144,7 +144,7 @@ function SidebarSection({
             {!collapsed ? (
               <button
                 type="button"
-                className="mb-1 flex w-full items-center justify-between rounded-md px-2 py-1.5 text-left text-sm font-semibold text-sidebar-muted-foreground hover:bg-sidebar-brand/55 hover:text-sidebar-foreground"
+                className="mb-1 flex w-full items-center justify-between rounded-md px-2 py-1.5 text-left text-sm font-semibold text-sidebar-category hover:bg-sidebar-category/10 hover:text-sidebar-category"
                 onClick={() => onToggleGroup(groupKey)}
               >
                 <span>{group.category_label}</span>
