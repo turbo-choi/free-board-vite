@@ -87,7 +87,7 @@ export function PostDetailPage() {
                 <Badge variant="outline">{post.board_name}</Badge>
                 {post.is_pinned ? <Badge variant="warning">Pinned</Badge> : null}
               </div>
-              <CardTitle>{post.title}</CardTitle>
+              <CardTitle className="text-2xl text-[hsl(var(--starbucks-green))]">{post.title}</CardTitle>
               <p className="mt-2 text-sm text-muted-foreground">
                 {post.author_name} · {formatApiDate(post.created_at, 'yyyy-MM-dd HH:mm')} · 조회 {post.view_count}
               </p>
@@ -108,7 +108,7 @@ export function PostDetailPage() {
           <article className="whitespace-pre-wrap text-sm leading-7">{post.content}</article>
 
           {post.attachments.length > 0 ? (
-            <div className="space-y-2 rounded-lg border border-border/70 bg-secondary/30 p-4">
+            <div className="space-y-2 rounded-xl border border-border/70 bg-secondary/70 p-4">
               <p className="text-sm font-semibold">첨부파일</p>
               <ul className="space-y-1 text-sm">
                 {post.attachments.map((attachment) => (

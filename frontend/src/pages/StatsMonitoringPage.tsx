@@ -20,10 +20,10 @@ const dayOptions = [
 type ChartMetricKey = 'cumulative_members' | 'withdrawn_members' | 'posts' | 'comments'
 
 const chartMetricOptions: Array<{ key: ChartMetricKey; label: string; color: string }> = [
-  { key: 'cumulative_members', label: '누적회원', color: '#3b82f6' },
-  { key: 'withdrawn_members', label: '탈퇴회원', color: '#f59e0b' },
-  { key: 'posts', label: '게시글', color: '#10b981' },
-  { key: 'comments', label: '댓글', color: '#8b5cf6' },
+  { key: 'cumulative_members', label: '누적회원', color: 'hsl(160 100% 19%)' },
+  { key: 'withdrawn_members', label: '탈퇴회원', color: 'hsl(39 53% 57%)' },
+  { key: 'posts', label: '게시글', color: 'hsl(158 100% 23%)' },
+  { key: 'comments', label: '댓글', color: 'hsl(163 31% 24%)' },
 ]
 
 export function StatsMonitoringPage() {
@@ -102,11 +102,12 @@ export function StatsMonitoringPage() {
     <div className="space-y-6 animate-fadeIn">
       <div className="flex flex-wrap items-end justify-between gap-3">
         <div>
-          <h2 className="text-xl font-bold">통계관리-일별</h2>
+          <p className="section-kicker">Statistics</p>
+          <h2 className="text-xl font-extrabold text-[hsl(var(--starbucks-green))]">통계관리-일별</h2>
           <p className="text-sm text-muted-foreground">회원/게시글/댓글 활동 지표를 월 단위 또는 최근 일수 기준으로 확인합니다.</p>
         </div>
 
-        <div className="flex flex-wrap items-center gap-2">
+        <div className="filter-panel flex flex-wrap items-center gap-2 p-3">
           <Button
             variant={viewMode === 'month' ? 'default' : 'outline'}
             onClick={() => setViewMode('month')}
@@ -123,14 +124,14 @@ export function StatsMonitoringPage() {
           {viewMode === 'month' ? (
             <input
               type="month"
-              className="h-10 rounded-md border border-input bg-card px-3 text-sm"
+              className="select-control"
               value={selectedMonth}
               max={formatNowKst('yyyy-MM')}
               onChange={(event) => setSelectedMonth(event.target.value)}
             />
           ) : (
             <select
-              className="h-10 rounded-md border border-input bg-card px-3 text-sm"
+              className="select-control"
               value={days}
               onChange={(event) => setDays(Number(event.target.value))}
             >
@@ -161,7 +162,7 @@ export function StatsMonitoringPage() {
           </CardHeader>
           <CardContent className="flex items-center justify-between">
             <p className="text-2xl font-extrabold">{summary.active_members}</p>
-            <UserCheck className="h-5 w-5 text-emerald-400" />
+            <UserCheck className="h-5 w-5 text-primary" />
           </CardContent>
         </Card>
 
@@ -171,7 +172,7 @@ export function StatsMonitoringPage() {
           </CardHeader>
           <CardContent className="flex items-center justify-between">
             <p className="text-2xl font-extrabold">{summary.withdrawn_members}</p>
-            <UserX className="h-5 w-5 text-amber-400" />
+            <UserX className="h-5 w-5 text-[hsl(var(--gold))]" />
           </CardContent>
         </Card>
 
@@ -220,7 +221,7 @@ export function StatsMonitoringPage() {
           </div>
 
           {chartStats.items.length > 0 ? (
-            <div className="rounded-lg border border-border/70 bg-card/40 p-3">
+            <div className="rounded-xl border border-border/70 bg-secondary/45 p-3">
               <div className="mb-2 flex items-center justify-between text-xs text-muted-foreground">
                 <span>{selectedMetric.label} (최대: {chartStats.max})</span>
                 <span>일자</span>
@@ -240,7 +241,7 @@ export function StatsMonitoringPage() {
 
                     return (
                       <div key={item.date} className="group relative flex min-w-0 flex-1 flex-col">
-                        <div className="pointer-events-none absolute left-1/2 top-1 z-10 -translate-x-1/2 rounded-md border border-border/80 bg-background/95 px-2 py-1 text-[11px] text-foreground opacity-0 shadow-sm transition-opacity group-hover:opacity-100">
+                        <div className="pointer-events-none absolute left-1/2 top-1 z-10 -translate-x-1/2 rounded-xl border border-border/80 bg-card px-2 py-1 text-[11px] text-foreground opacity-0 shadow-panel transition-opacity group-hover:opacity-100">
                           <p className="whitespace-nowrap">{formatApiDate(item.date, 'yyyy-MM-dd')}</p>
                           <p className="whitespace-nowrap text-muted-foreground">
                             {selectedMetric.label}: {value.toLocaleString()}
@@ -271,7 +272,7 @@ export function StatsMonitoringPage() {
       </Card>
 
       <div className="space-y-3">
-        <h3 className="text-lg font-semibold">일별 지표</h3>
+        <h3 className="text-lg font-extrabold text-[hsl(var(--starbucks-green))]">일별 지표</h3>
         {daily.length > 0 ? (
           <DataTable data={[...daily].reverse()} columns={dailyColumns} />
         ) : (
@@ -281,7 +282,7 @@ export function StatsMonitoringPage() {
 
       <div className="grid grid-cols-1 gap-4 xl:grid-cols-2">
         <div className="space-y-3">
-          <h3 className="text-lg font-semibold">게시판별 게시글 수</h3>
+          <h3 className="text-lg font-extrabold text-[hsl(var(--starbucks-green))]">게시판별 게시글 수</h3>
           {boardPostCounts.length > 0 ? (
             <DataTable data={boardPostCounts} columns={boardColumns} />
           ) : (

@@ -105,11 +105,11 @@ export function TopHeader({
 
   return (
     <>
-      <header className="sticky top-0 z-20 flex h-16 items-center justify-between border-b border-border/70 bg-background/80 px-4 backdrop-blur md:px-6">
+      <header className="sticky top-0 z-20 flex h-[72px] items-center justify-between border-b border-border/70 bg-card px-4 shadow-nav md:px-6">
         <div className="flex items-center gap-2">
           <button
             type="button"
-            className="rounded-md p-2 text-muted-foreground hover:bg-secondary/70 hover:text-foreground lg:hidden"
+            className="rounded-full p-2 text-primary transition-colors hover:bg-secondary/80 hover:text-foreground lg:hidden"
             onClick={onToggleMobileSidebar}
             title="메뉴 열기"
           >
@@ -118,7 +118,7 @@ export function TopHeader({
 
           <button
             type="button"
-            className="hidden rounded-md p-2 text-muted-foreground hover:bg-secondary/70 hover:text-foreground lg:inline-flex"
+            className="hidden rounded-full p-2 text-primary transition-colors hover:bg-secondary/80 hover:text-foreground lg:inline-flex"
             onClick={onToggleSidebarCollapse}
             title={isSidebarCollapsed ? '메뉴 펼치기' : '메뉴 줄이기'}
           >
@@ -129,7 +129,10 @@ export function TopHeader({
             )}
           </button>
 
-          <h1 className="text-xl font-extrabold tracking-tight md:text-2xl">{title}</h1>
+          <div>
+            <p className="section-kicker hidden sm:block">FITsmp Board</p>
+            <h1 className="text-xl font-extrabold text-[hsl(var(--starbucks-green))] md:text-2xl">{title}</h1>
+          </div>
         </div>
 
         <div className="flex items-center gap-3">
@@ -137,7 +140,7 @@ export function TopHeader({
             <div className="relative hidden md:block">
               <Search className="pointer-events-none absolute left-3 top-1/2 h-4 w-4 -translate-y-1/2 text-muted-foreground" />
               <input
-                className="h-10 w-72 rounded-xl border border-border bg-card pl-9 pr-3 text-sm focus:outline-none focus:ring-2 focus:ring-ring"
+                className="h-10 w-72 rounded-full border border-input bg-secondary/55 pl-9 pr-4 text-sm text-foreground shadow-sm focus:outline-none focus:ring-2 focus:ring-ring"
                 placeholder={searchContext.placeholder}
                 value={headerSearch}
                 onChange={(event) => setHeaderSearch(event.target.value)}
@@ -153,7 +156,7 @@ export function TopHeader({
 
           <button
             type="button"
-            className="inline-flex h-10 w-10 items-center justify-center rounded-md border border-border bg-card text-muted-foreground hover:bg-secondary/70 hover:text-foreground"
+            className="inline-flex h-10 w-10 items-center justify-center rounded-full border border-border bg-card text-primary shadow-sm transition-colors hover:bg-secondary/70 hover:text-foreground"
             onClick={toggleTheme}
             title={theme === 'dark' ? '화이트 모드' : '다크 모드'}
           >
@@ -162,12 +165,12 @@ export function TopHeader({
 
           <button
             type="button"
-            className="hidden items-center gap-2 rounded-md border border-border bg-card px-3 py-2 text-left hover:bg-secondary/70 sm:flex"
+            className="hidden items-center gap-2 rounded-full border border-border bg-card px-4 py-2 text-left shadow-sm transition-colors hover:bg-secondary/70 sm:flex"
             onClick={() => setProfileOpen(true)}
             title="나의 정보"
           >
             <div>
-              <p className="text-xs font-semibold leading-tight">{user?.name}</p>
+              <p className="text-xs font-bold leading-tight">{user?.name}</p>
               <p className="text-[11px] text-muted-foreground leading-tight">{user?.role}</p>
             </div>
           </button>
@@ -188,7 +191,7 @@ export function TopHeader({
         description="계정 정보 조회 및 비밀번호 변경"
       >
         <div className="space-y-4">
-          <div className="rounded-lg border border-border/70 bg-secondary/30 p-3 text-sm">
+          <div className="rounded-xl border border-border/70 bg-secondary/55 p-3 text-sm">
             <p>
               <span className="text-muted-foreground">이름:</span> {profileQuery.data?.user.name ?? user?.name}
             </p>

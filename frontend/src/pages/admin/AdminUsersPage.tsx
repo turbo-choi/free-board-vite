@@ -37,7 +37,7 @@ export function AdminUsersPage() {
         header: '역할',
         cell: ({ row }) => (
           <select
-            className="h-9 rounded-md border border-input bg-card px-2 text-xs"
+            className="h-9 rounded-full border border-input bg-card px-3 text-xs text-foreground shadow-sm focus:outline-none focus:ring-2 focus:ring-ring"
             value={row.original.role}
             disabled={!canWrite}
             onChange={async (event) => {
@@ -82,7 +82,8 @@ export function AdminUsersPage() {
 
   return (
     <div className="space-y-4 animate-fadeIn">
-      <div className="flex gap-2">
+      <div className="filter-panel">
+        <p className="section-kicker mb-2">Users</p>
         <Input
           value={q}
           onChange={(event) => {

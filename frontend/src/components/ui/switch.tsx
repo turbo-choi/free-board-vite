@@ -13,8 +13,8 @@ export function Switch({ checked, onCheckedChange, disabled }: SwitchProps) {
       disabled={disabled}
       onClick={() => onCheckedChange(!checked)}
       className={cn(
-        'relative inline-flex h-6 w-11 items-center rounded-full border border-border transition-colors',
-        checked ? 'bg-primary/80' : 'bg-secondary',
+        'relative inline-flex h-6 w-11 items-center rounded-full border border-border transition-colors active:scale-95',
+        checked ? 'bg-primary' : 'bg-secondary',
         disabled && 'cursor-not-allowed opacity-60'
       )}
     >

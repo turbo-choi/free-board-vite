@@ -19,17 +19,11 @@ function applyTheme(theme: ThemeMode) {
 
 function readTheme(): ThemeMode {
   const stored = localStorage.getItem(THEME_STORAGE_KEY)
-  return stored === 'light' ? 'light' : 'dark'
+  return stored === 'dark' ? 'dark' : 'light'
 }
 
 export function ThemeProvider({ children }: PropsWithChildren) {
-  const [theme, setTheme] = useState<ThemeMode>('dark')
-
-  useEffect(() => {
-    const initial = readTheme()
-    setTheme(initial)
-    applyTheme(initial)
-  }, [])
+  const [theme, setTheme] = useState<ThemeMode>(() => readTheme())
 
   useEffect(() => {
     localStorage.setItem(THEME_STORAGE_KEY, theme)

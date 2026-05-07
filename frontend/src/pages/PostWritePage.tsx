@@ -157,7 +157,8 @@ export function PostWritePage() {
   return (
     <Card className="mx-auto max-w-4xl animate-fadeIn">
       <CardHeader>
-        <CardTitle>{postId > 0 ? '게시글 수정' : '게시글 작성'}</CardTitle>
+        <p className="section-kicker">Post</p>
+        <CardTitle className="text-2xl text-[hsl(var(--starbucks-green))]">{postId > 0 ? '게시글 수정' : '게시글 작성'}</CardTitle>
       </CardHeader>
       <CardContent>
         <PostEditorForm

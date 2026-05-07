@@ -136,13 +136,14 @@ export function BoardListPage() {
     <div className="space-y-5 animate-fadeIn">
       <div className="flex flex-wrap items-end justify-between gap-3">
         <div>
-          <h2 className="text-xl font-bold">{board?.name ?? slug} 게시판</h2>
+          <p className="section-kicker">Board</p>
+          <h2 className="text-xl font-extrabold text-[hsl(var(--starbucks-green))]">{board?.name ?? slug} 게시판</h2>
           <p className="text-sm text-muted-foreground">{board?.description ?? '게시글 목록'}</p>
         </div>
         {canWriteBoard ? <Button onClick={() => navigate(`/write?board=${slug}`)}>글쓰기</Button> : null}
       </div>
 
-      <div className="grid grid-cols-1 gap-3 rounded-xl border border-border/60 bg-card/70 p-4 md:grid-cols-12">
+      <div className="filter-panel grid grid-cols-1 gap-3 md:grid-cols-12">
         <Input
           className="md:col-span-4"
           value={qInput}
@@ -156,7 +157,7 @@ export function BoardListPage() {
           placeholder="제목/내용/작성자 검색"
         />
         <select
-          className="h-10 rounded-md border border-input bg-card px-3 text-sm md:col-span-2"
+          className="select-control md:col-span-2"
           value={sort}
           onChange={(event) => setSort(event.target.value as 'latest' | 'view' | 'comment')}
         >

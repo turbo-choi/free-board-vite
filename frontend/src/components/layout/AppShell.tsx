@@ -57,7 +57,7 @@ export function AppShell() {
   }, [location.pathname])
 
   return (
-    <div className="flex h-full">
+    <div className="flex h-full bg-background">
       <SidebarNav
         mobileOpen={mobileSidebarOpen}
         onMobileOpenChange={setMobileSidebarOpen}
@@ -71,7 +71,7 @@ export function AppShell() {
           onToggleSidebarCollapse={() => setSidebarCollapsed((prev) => !prev)}
           onToggleMobileSidebar={() => setMobileSidebarOpen((prev) => !prev)}
         />
-        <main className="min-h-0 flex-1 overflow-y-auto p-4 md:p-6">
+        <main className="min-h-0 flex-1 overflow-y-auto bg-background p-4 md:p-6 lg:p-8">
           <Outlet />
         </main>
       </div>

@@ -150,7 +150,11 @@ export function AdminBoardsPage() {
 
   return (
     <div className="space-y-4 animate-fadeIn">
-      <div className="flex justify-end">
+      <div className="flex flex-wrap items-end justify-between gap-3">
+        <div>
+          <p className="section-kicker">Admin</p>
+          <h2 className="text-xl font-extrabold text-[hsl(var(--starbucks-green))]">게시판 관리</h2>
+        </div>
         <Button
           disabled={!canWrite}
           onClick={() => {

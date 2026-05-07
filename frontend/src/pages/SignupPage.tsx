@@ -52,10 +52,19 @@ export function SignupPage() {
   }
 
   return (
-    <div className="flex min-h-full items-center justify-center p-4">
-      <Card className="w-full max-w-md animate-fadeSlideUp">
+    <div className="grid min-h-full items-center gap-6 p-4 lg:grid-cols-[1fr_440px] lg:p-8">
+      <section className="brand-band hidden min-h-[520px] flex-col justify-end p-8 lg:flex">
+        <p className="text-xs font-extrabold uppercase tracking-[0.1em] text-[hsl(var(--gold))]">Join FITsmp</p>
+        <h1 className="mt-3 max-w-xl text-4xl font-extrabold leading-tight text-white">사내 소통 공간에 바로 합류하세요.</h1>
+        <p className="mt-4 max-w-lg text-sm leading-6 text-white/75">
+          게시판 활동과 권한 흐름이 한눈에 보이도록 정돈된 운영 경험을 제공합니다.
+        </p>
+      </section>
+
+      <Card className="w-full max-w-md animate-fadeSlideUp justify-self-center">
         <CardHeader>
-          <CardTitle>CorpBoard Signup</CardTitle>
+          <p className="section-kicker">Create Account</p>
+          <CardTitle className="text-2xl text-[hsl(var(--starbucks-green))]">CorpBoard Signup</CardTitle>
           <CardDescription>이메일과 비밀번호로 계정을 생성하세요.</CardDescription>
         </CardHeader>
         <CardContent>

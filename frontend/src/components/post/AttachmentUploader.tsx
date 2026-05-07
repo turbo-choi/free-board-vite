@@ -32,7 +32,7 @@ export function AttachmentUploader({ files, onChange }: AttachmentUploaderProps)
       <label className="text-sm font-semibold">첨부파일</label>
       <div
         className={cn(
-          'group flex cursor-pointer flex-col items-center justify-center gap-2 rounded-lg border-2 border-dashed border-border bg-secondary/40 p-6 text-center transition hover:border-primary/40 hover:bg-primary/5',
+          'group flex cursor-pointer flex-col items-center justify-center gap-2 rounded-xl border-2 border-dashed border-primary/30 bg-secondary/55 p-6 text-center transition hover:border-primary/50 hover:bg-[hsl(var(--green-light))]/35',
           isDragging && 'border-primary/70 bg-primary/10'
         )}
         onClick={() => inputRef.current?.click()}
@@ -72,7 +72,7 @@ export function AttachmentUploader({ files, onChange }: AttachmentUploaderProps)
       {files.length > 0 ? (
         <ul className="space-y-1 text-sm text-muted-foreground">
           {files.map((file) => (
-            <li key={`${file.name}-${file.size}-${file.lastModified}`} className="flex items-center justify-between rounded-md border border-border/60 px-3 py-2">
+            <li key={`${file.name}-${file.size}-${file.lastModified}`} className="flex items-center justify-between rounded-xl border border-border/60 bg-card px-3 py-2">
               <span className="truncate pr-2">{file.name}</span>
               <Button
                 size="sm"

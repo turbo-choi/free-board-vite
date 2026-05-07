@@ -48,7 +48,7 @@ export function CommentList({ comments, currentUser, canWrite, onCreate, onUpdat
             currentUser?.id === comment.author.id || currentUser?.role === 'ADMIN'
 
           return (
-            <li key={comment.id} className="rounded-xl border border-border/60 bg-card/70 p-4">
+            <li key={comment.id} className="rounded-xl border border-border/60 bg-card p-4 shadow-panel">
               <div className="mb-2 flex items-center justify-between text-xs text-muted-foreground">
                 <span className="font-semibold text-foreground">{comment.author.name}</span>
                 <span>{formatApiDate(comment.created_at, 'yyyy-MM-dd HH:mm')}</span>

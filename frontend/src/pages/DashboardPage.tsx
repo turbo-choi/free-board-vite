@@ -37,13 +37,13 @@ function StatCard({
   return (
     <Card className="relative overflow-hidden">
       <CardHeader>
-        <CardTitle className="text-sm text-muted-foreground">{title}</CardTitle>
+        <CardTitle className="text-sm font-extrabold text-primary">{title}</CardTitle>
       </CardHeader>
       <CardContent className="pt-0">
-        <p className="text-3xl font-extrabold">{value}</p>
+        <p className="text-3xl font-extrabold text-[hsl(var(--starbucks-green))]">{value}</p>
         <p className="mt-2 text-xs text-muted-foreground">{note}</p>
       </CardContent>
-      <div className="absolute right-4 top-4 text-primary/25">{icon}</div>
+      <div className="absolute right-4 top-4 rounded-full bg-[hsl(var(--green-light))] p-2 text-primary">{icon}</div>
     </Card>
   )
 }
@@ -105,6 +105,21 @@ export function DashboardPage() {
 
   return (
     <div className="space-y-6 animate-fadeIn">
+      <section className="brand-band grid gap-4 p-6 md:grid-cols-[1.2fr_0.8fr] md:items-center">
+        <div>
+          <p className="text-xs font-extrabold uppercase tracking-[0.1em] text-[hsl(var(--gold))]">Daily Operations</p>
+          <h2 className="mt-2 text-2xl font-extrabold text-white md:text-3xl">오늘의 사내 게시판 흐름</h2>
+          <p className="mt-2 max-w-2xl text-sm leading-6 text-white/75">
+            공지, 문의, 댓글 활동을 한 화면에서 확인하고 빠르게 필요한 업무 공간으로 이동하세요.
+          </p>
+        </div>
+        <div className="rounded-xl border border-white/15 bg-white/10 p-4 text-sm text-white/80">
+          <p className="font-bold text-white">Pinned Notices</p>
+          <p className="mt-1 text-3xl font-extrabold text-[hsl(var(--gold))]">{stats.pinned_notice_count}</p>
+          <p className="mt-1">읽을 수 있는 공지 중 고정된 항목입니다.</p>
+        </div>
+      </section>
+
       <div className="grid grid-cols-1 gap-4 md:grid-cols-2 xl:grid-cols-4">
         <StatCard
           title="Today's Posts"
@@ -134,7 +149,10 @@ export function DashboardPage() {
 
       <div className="grid grid-cols-1 gap-6 xl:grid-cols-3">
         <div className="space-y-3 xl:col-span-2">
-          <h2 className="text-lg font-bold">Recent Notices</h2>
+          <div>
+            <p className="section-kicker">Notice Board</p>
+            <h2 className="text-lg font-extrabold text-[hsl(var(--starbucks-green))]">Recent Notices</h2>
+          </div>
           {canReadNotice && (noticeQuery.data?.items.length ?? 0) > 0 ? (
             <DataTable
               data={noticeQuery.data?.items ?? []}
@@ -157,7 +175,10 @@ export function DashboardPage() {
         </div>
 
         <div className="space-y-3">
-          <h2 className="text-lg font-bold">Quick Links</h2>
+          <div>
+            <p className="section-kicker">Shortcut</p>
+            <h2 className="text-lg font-extrabold text-[hsl(var(--starbucks-green))]">Quick Links</h2>
+          </div>
           <Card className="overflow-hidden">
             <CardContent className="p-0">
               <ul className="divide-y divide-border/70">
@@ -167,7 +188,7 @@ export function DashboardPage() {
                       href={link.href}
                       target="_blank"
                       rel="noreferrer"
-                      className="flex items-center justify-between px-4 py-3 text-sm text-muted-foreground transition-colors hover:bg-secondary/45 hover:text-foreground"
+                      className="flex items-center justify-between px-4 py-3 text-sm font-semibold text-muted-foreground transition-colors hover:bg-[hsl(var(--green-light))]/35 hover:text-primary"
                     >
                       <span>{link.label}</span>
                       <ArrowUpRight className="h-4 w-4" />

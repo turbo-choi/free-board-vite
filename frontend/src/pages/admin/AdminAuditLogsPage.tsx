@@ -136,8 +136,9 @@ export function AdminAuditLogsPage() {
 
   return (
     <div className="space-y-4 animate-fadeIn">
-      <div className="rounded-xl border border-border/70 bg-card/70 p-4">
-        <p className="mb-3 text-sm font-semibold">로그 필터</p>
+      <div className="filter-panel">
+        <p className="section-kicker mb-1">Audit</p>
+        <p className="mb-3 text-sm font-extrabold text-[hsl(var(--starbucks-green))]">로그 필터</p>
         <div className="grid grid-cols-1 gap-2 md:grid-cols-2 xl:grid-cols-6">
           <Input
             placeholder="경로/이메일/IP 검색"
@@ -154,7 +155,7 @@ export function AdminAuditLogsPage() {
           />
 
           <select
-            className="h-10 rounded-md border border-input bg-card px-3 text-sm"
+            className="select-control"
             value={filters.method}
             onChange={(event) => {
               setPage(1)
@@ -182,7 +183,7 @@ export function AdminAuditLogsPage() {
           />
 
           <select
-            className="h-10 rounded-md border border-input bg-card px-3 text-sm"
+            className="select-control"
             value={filters.is_success}
             onChange={(event) => {
               setPage(1)

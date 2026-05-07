@@ -39,18 +39,18 @@ function SidebarBrand({ collapsed }: { collapsed: boolean }) {
   return (
     <div
       className={cn(
-        'items-center rounded-xl border border-sidebar-brand-border/35 bg-sidebar-brand/80',
+        'items-center rounded-xl border border-sidebar-brand-border/50 bg-sidebar-brand shadow-panel',
         collapsed ? 'inline-flex p-2' : 'flex w-full gap-3 px-3 py-2'
       )}
       title={collapsed ? 'FITsmp' : undefined}
     >
-      <div className="flex h-10 w-10 items-center justify-center rounded-xl bg-primary text-primary-foreground shadow-sm">
+      <div className="flex h-10 w-10 items-center justify-center rounded-full bg-primary text-primary-foreground shadow-float">
         <Building2 className="h-5 w-5" />
       </div>
       {collapsed ? null : (
         <div className="min-w-0 flex-1">
           <p className="truncate text-base font-extrabold leading-tight text-sidebar-foreground">FITsmp</p>
-          <p className="truncate text-[11px] text-sidebar-muted-foreground">Internal Bulletin</p>
+          <p className="truncate text-[11px] font-semibold text-sidebar-muted-foreground">Internal Bulletin</p>
         </div>
       )}
     </div>
@@ -93,11 +93,11 @@ function SidebarSection({
       item.target.startsWith('https://') ||
       item.target.startsWith('mailto:')
     const itemClassName = cn(
-      'flex items-center rounded-xl px-3 py-2 text-sm font-semibold transition-colors',
+      'flex items-center rounded-full px-3 py-2 text-sm font-bold transition-all duration-200 active:scale-95',
       collapsed ? 'justify-center' : 'gap-3',
       active
-        ? 'bg-primary/15 text-primary'
-        : 'text-sidebar-muted-foreground hover:bg-sidebar-brand/60 hover:text-sidebar-foreground'
+        ? 'bg-white text-[#006241] shadow-sm'
+        : 'text-sidebar-muted-foreground hover:bg-white/10 hover:text-sidebar-foreground'
     )
 
     if (isExternal) {
@@ -144,7 +144,7 @@ function SidebarSection({
             {!collapsed ? (
               <button
                 type="button"
-                className="mb-1 flex w-full items-center justify-between rounded-md px-2 py-1.5 text-left text-sm font-semibold text-sidebar-category hover:bg-sidebar-category/10 hover:text-sidebar-category"
+                className="mb-1 flex w-full items-center justify-between rounded-full px-3 py-1.5 text-left text-xs font-extrabold uppercase tracking-[0.1em] text-sidebar-category hover:bg-sidebar-category/10 hover:text-sidebar-category"
                 onClick={() => onToggleGroup(groupKey)}
               >
                 <span>{group.category_label}</span>
@@ -184,11 +184,11 @@ export function SidebarNav({
     <>
       <aside
         className={cn(
-          'hidden h-full flex-col border-r border-sidebar-border bg-sidebar/95 text-sidebar-foreground lg:flex',
+          'hidden h-full flex-col border-r border-sidebar-border bg-sidebar text-sidebar-foreground shadow-nav lg:flex',
           collapsed ? 'w-20' : 'w-[280px]'
         )}
       >
-        <div className="flex h-16 items-center border-b border-sidebar-border px-3">
+        <div className="flex h-[72px] items-center border-b border-sidebar-border px-3">
           <div className={cn('flex w-full items-center', collapsed ? 'justify-center' : 'justify-start')}>
             <SidebarBrand collapsed={collapsed} />
           </div>
@@ -208,11 +208,11 @@ export function SidebarNav({
 
       <aside
         className={cn(
-          'fixed inset-y-0 left-0 z-50 flex w-[280px] flex-col border-r border-sidebar-border bg-sidebar/95 text-sidebar-foreground shadow-2xl transition-transform duration-200 lg:hidden',
+          'fixed inset-y-0 left-0 z-50 flex w-[280px] flex-col border-r border-sidebar-border bg-sidebar text-sidebar-foreground shadow-2xl transition-transform duration-200 lg:hidden',
           mobileOpen ? 'translate-x-0' : '-translate-x-full'
         )}
       >
-        <div className="flex h-16 items-center border-b border-sidebar-border px-4">
+        <div className="flex h-[72px] items-center border-b border-sidebar-border px-4">
           <SidebarBrand collapsed={false} />
         </div>
         <SidebarSection

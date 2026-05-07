@@ -54,7 +54,7 @@ export function PostEditorForm({
         <Label htmlFor="board">게시판</Label>
         <Input
           id="board"
-          className="bg-secondary/20"
+          className="bg-secondary/55"
           value={selectedBoard?.name ?? ''}
           readOnly
         />
@@ -81,7 +81,7 @@ export function PostEditorForm({
         />
       </div>
 
-      <div className="flex items-center justify-between rounded-lg border border-border/70 bg-secondary/30 p-3">
+      <div className="flex items-center justify-between rounded-xl border border-border/70 bg-secondary/55 p-3">
         <div>
           <p className="text-sm font-semibold">공지 고정</p>
           <p className="text-xs text-muted-foreground">스태프/어드민만 가능하며 게시판 고정 허용 시 사용됩니다.</p>
@@ -94,7 +94,7 @@ export function PostEditorForm({
       </div>
 
       {existingAttachments.length > 0 ? (
-        <div className="space-y-2 rounded-lg border border-border/70 bg-secondary/20 p-3">
+        <div className="space-y-2 rounded-xl border border-border/70 bg-secondary/55 p-3">
           <p className="text-sm font-semibold">기존 첨부파일</p>
           <ul className="space-y-1 text-sm">
             {existingAttachments.map((attachment) => {
@@ -104,7 +104,7 @@ export function PostEditorForm({
                 <li
                   key={attachment.id}
                   className={cn(
-                    'flex items-center justify-between rounded-md border border-border/60 px-3 py-2',
+                    'flex items-center justify-between rounded-xl border border-border/60 bg-card px-3 py-2',
                     markedDelete && 'opacity-60 line-through'
                   )}
                 >
@@ -130,7 +130,7 @@ export function PostEditorForm({
             })}
           </ul>
           {deletingAttachmentIds.length > 0 ? (
-            <p className="text-xs text-amber-300">저장 시 선택된 첨부파일이 삭제됩니다.</p>
+            <p className="text-xs text-[hsl(var(--gold))]">저장 시 선택된 첨부파일이 삭제됩니다.</p>
           ) : null}
         </div>
       ) : null}

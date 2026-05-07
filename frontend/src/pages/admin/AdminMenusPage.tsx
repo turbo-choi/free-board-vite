@@ -295,8 +295,9 @@ export function AdminMenusPage() {
 
   return (
     <div className="space-y-4 animate-fadeIn">
-      <div className="rounded-xl border border-border/70 bg-card/70 p-4">
-        <p className="mb-2 text-sm font-semibold">메뉴 카테고리 관리</p>
+      <div className="filter-panel">
+        <p className="section-kicker mb-1">Navigation</p>
+        <p className="mb-2 text-sm font-extrabold text-[hsl(var(--starbucks-green))]">메뉴 카테고리 관리</p>
         <div className="mb-3 flex gap-2">
           <Input
             value={newCategoryLabel}
@@ -328,7 +329,7 @@ export function AdminMenusPage() {
           {categories.map((category, index) => (
             <div
               key={category.id}
-              className="flex items-center justify-between rounded-lg border border-border px-3 py-2 text-sm"
+              className="flex items-center justify-between rounded-xl border border-border bg-secondary/35 px-3 py-2 text-sm"
             >
               <span>
                 {index + 1}. {category.label}
@@ -386,11 +387,11 @@ export function AdminMenusPage() {
 
       <DataTable data={menus} columns={columns} />
 
-      <div className="rounded-xl border border-border/70 bg-card/70 p-3">
-        <p className="mb-2 text-sm font-semibold">빠른 메뉴 순서 변경</p>
+      <div className="filter-panel p-3">
+        <p className="mb-2 text-sm font-extrabold text-[hsl(var(--starbucks-green))]">빠른 메뉴 순서 변경</p>
         <div className="space-y-2">
           {menus.map((menu, index) => (
-            <div key={menu.id} className="flex items-center justify-between rounded-md border border-border/60 p-2">
+            <div key={menu.id} className="flex items-center justify-between rounded-xl border border-border/60 bg-card p-2">
               <span className="text-sm">
                 {index + 1}. {menu.label}
               </span>
@@ -442,7 +443,7 @@ export function AdminMenusPage() {
           <div className="space-y-1">
             <Label>아이콘</Label>
             <select
-              className="h-10 w-full rounded-md border border-input bg-card px-3 text-sm"
+              className="select-control w-full"
               value={form.icon}
               onChange={(event) => setForm({ ...form, icon: event.target.value })}
               disabled={!canWrite}
@@ -465,7 +466,7 @@ export function AdminMenusPage() {
           <div className="space-y-1">
             <Label>카테고리</Label>
             <select
-              className="h-10 w-full rounded-md border border-input bg-card px-3 text-sm"
+              className="select-control w-full"
               value={form.category_id ?? ''}
               onChange={(event) =>
                 setForm({
@@ -568,7 +569,7 @@ export function AdminMenusPage() {
             />
           </div>
           {form.category_id && !categoryLabelMap.has(form.category_id) ? (
-            <p className="text-xs text-amber-300">선택한 카테고리가 없습니다. 저장 시 미분류로 이동될 수 있습니다.</p>
+            <p className="text-xs text-[hsl(var(--gold))]">선택한 카테고리가 없습니다. 저장 시 미분류로 이동될 수 있습니다.</p>
           ) : null}
         </div>
       </FadeModal>

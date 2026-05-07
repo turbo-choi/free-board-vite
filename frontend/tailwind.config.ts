@@ -59,7 +59,9 @@ export default {
         fadeSlideUp: 'fadeSlideUp 0.22s ease-out',
       },
       boxShadow: {
-        panel: '0 20px 40px -24px rgba(0, 0, 0, 0.55)',
+        panel: 'var(--card-shadow)',
+        nav: 'var(--nav-shadow)',
+        float: 'var(--float-shadow)',
       },
     },
   },

@@ -41,7 +41,7 @@ export function ConfirmDialog({
         </>
       }
     >
-      <div className="rounded-lg border border-border/70 bg-secondary/40 p-4 text-sm text-muted-foreground">
+      <div className="rounded-xl border border-border/70 bg-secondary/55 p-4 text-sm text-muted-foreground">
         이 작업은 되돌릴 수 없습니다.
       </div>
     </FadeModal>
